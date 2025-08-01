@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+
+const { program } = require('commander');
+const fs = require('fs')
+
+program
+  .name('bubble')
+  .description('Bubble CLI for project automation')
+  .version('1.0.0');
+
+// contoh command: bubble hello
+program
+  .command('hello')
+  .description('Print Hello World')
+  .action(() => {
+    console.log('Hello World from Bubble CLI');
+  });
+
+// contoh command: bubble hello
+program
+  .command('make:controller <name>')
+  .description('Create controller file')
+  .action((name) => {
+    const path = './app/controllers';
+    if(!fs.existsSync(path)){
+      fs.mkdirSync(path, { recursive: true });
+    }
+
+    fs.writeFileSync(`${path}/${name}.controller.js`, 'const test = 0');
+
+    console.log(`Controller ${name}.controller.js has succesfully created`);
+  });
+
+// contoh command: bubble hello
+program
+  .command('make:model <name>')
+  .description('Create model file')
+  .action((name) => {
+    const path = './app/models';
+    if(!fs.existsSync(path)){
+      fs.mkdirSync(path, { recursive: true });
+    }
+
+    fs.writeFileSync(`${path}/${name}.model.js`, 'const test = 0');
+
+    console.log(`Controller ${name}.model.js has succesfully created`);
+  });
+
+program.parse();
